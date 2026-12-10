@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For My Bestie STACEY 🩷🎂❤️</title>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',sans-serif}
+  body{
+    background:linear-gradient(135deg,#ff6a88,#ff9a8b,#ffecd2,#a18cd1,#fbc2eb);
+    background-size:400% 400%;animation:bg 10s infinite alternate;
+    min-height:100vh;display:flex;justify-content:center;align-items:flex-start;padding:20px;
+  }
+  @keyframes bg{from{background-position:0% 0%}to{background-position:100% 100%}}
+  .card{
+    background:rgba(255,255,255,0.96);border-radius:30px;padding:28px 18px;
+    max-width:480px;width:100%;box-shadow:0 25px 50px rgba(0,0,0,.25);
+    text-align:center;animation:pop .6s ease;
+  }
+  @keyframes pop{from{transform:scale(.85);opacity:0}to{transform:scale(1);opacity:1}}
+  h1{color:#ff2e63;font-size:32px;margin:10px 0;line-height:1.2}
+  h2{color:#222;font-size:20px}
+  p{color:#555;line-height:1.6;margin:12px 0}
+  .name{color:#ff2e63;font-weight:bold}
+  .big-emoji{font-size:65px;animation:float 2s infinite alternate}
+  @keyframes float{from{transform:translateY(0)}to{transform:translateY(-10px)}}
+  .btn{
+    background:linear-gradient(45deg,#ff2e63,#ff9a8b);color:white;border:none;
+    padding:15px 30px;border-radius:50px;font-size:17px;font-weight:bold;
+    cursor:pointer;margin-top:15px;box-shadow:0 8px 20px rgba(255,46,99,.4);
+  }
+  .btn:active{transform:scale(.95)}
+  .btn2{background:linear-gradient(45deg,#7c3aed,#ec4899)}
+  #phase2{display:none}
+  .main-photo{
+    width:170px;height:170px;border-radius:50%;object-fit:cover;
+    border:6px solid #fff;outline:4px solid #ff2e63;
+    box-shadow:0 10px 25px rgba(255,46,99,.4);margin:15px auto;transition:.4s;
+  }
+  .filters{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:10px 0}
+  .filters button{
+    padding:8px 14px;border-radius:20px;border:1px solid #ff2e63;
+    background:white;color:#ff2e63;font-weight:bold;cursor:pointer;font-size:13px;
+  }
+  .filters button.active{background:#ff2e63;color:white}
+  .gallery{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+  .gallery img{
+    width:100%;height:190px;object-fit:cover;border-radius:18px;
+    box-shadow:0 8px 18px rgba(0,0,0,.15);transition:.3s;cursor:pointer;
+  }
+  .gallery img:hover{transform:scale(1.04)}
+  .gallery img.full{grid-column:span 2;height:260px}
+  .video-box video{width:100%;border-radius:20px;margin-top:12px;box-shadow:0 10px 25px rgba(0,0,0,.2);background:#000}
+  .surprise-box{background:#fff0f3;padding:16px;border-radius:18px;margin-top:18px}
+  .confetti{position:fixed;top:-10px;font-size:22px;animation:fall linear infinite;z-index:10;pointer-events:none}
+  @keyframes fall{to{transform:translateY(110vh) rotate(360deg)}}
+  .note{font-size:12px;color:#999;margin-top:15px}
+  .count{font-size:50px;font-weight:bold;color:#ff2e63;margin:10px 0}
+  .caption{font-size:13px;color:#ff2e63;font-weight:bold;margin-top:-5px}
+</style>
+</head>
+<body>
+
+<!-- ============ PHASE 1 : INTRODUCTION ============ -->
+<div class="card" id="phase1">
+  <div class="big-emoji">💌</div>
+  <h2>Heyy Bestie...</h2>
+  <h1>I Have Something<br>For You 👀</h1>
+  <p>
+    Hope you will like it 
+    And probably bring and make you smile more! 😁<br>
+    Before you continue...<br>
+    I need you to promise me one thing.<br><br>
+    <b>No crying, okay? 😭❤️</b><br>
+    Because I made this specially for YOU.
+  </p>
+  <div style="font-size:35px">👉 🎁 👈</div>
+  <p style="font-size:14px;color:#999">Tap below when you are ready...</p>
+  <button class="btn" onclick="goToPhase2()">I'm Ready! Open It 💖</button>
+  <div class="note">From your favourite person 😘</div>
+</div>
+
+<!-- ============ PHASE 2 : REAL SURPRISE ============ -->
+<div class="card" id="phase2">
+  <div style="font-size:48px">🎈 🎂 🎈</div>
+  <h2>Happy Birthday To My</h2>
+  <h1>BESTIE! 🥳</h1>
+
+  <!-- MAIN PHOTO = PIC 1 -->
+  <img id="mainPic" class="main-photo" src="pic2.jpeg" alt="Bestie">
+  <p class="caption">My Favourite Person ✨</p>
+  <p class="caption">My princess 🩷</p>
+
+  <p><b>Tap To Change  Your Picture Style ✨</b></p>
+  <div class="filters">
+    <button class="active" onclick="setFilter('none',this)">Normal</button>
+    <button onclick="setFilter('grayscale(100%)',this)">Black & White</button>
+    <button onclick="setFilter('sepia(80%)',this)">Vintage</button>
+    <button onclick="setFilter('saturate(180%) contrast(110%)',this)">Bright / Pop</button>
+    <button onclick="setFilter('blur(1px) brightness(1.1) saturate(150%)',this)">Glow / Soft</button>
+    <button onclick="setFilter('hue-rotate(300deg) saturate(150%)',this)">Pink Dream</button>
+    <button onclick="setFilter('sepia(20%) saturate(150%) brightness(1.1)',this)">golden hour</button>
+  </div>
+
+  <h2>Dear STACEY 🩷🥹 <span class="name">My Bestie</span>,</h2>
+  <p>
+    Today is YOUR day! 🎉<br>
+    Happy Birthday to my bestie,my sister,my person,my everything! 🎂🎉Thank you for being you - for the laughs,all the talks, the gossip, the crying, everything.
+    I pray this year according to your birthday brings you happiness, money, good health, true love (just remember no love🙄🫴) and all your dreams come true.
+    You deserve the whole world and more.Thank you for being the most amazing, crazy, loyal and beautiful bestie ever. 💖<br><br>
+    You are not just my bestie, you are my sister.I love you so much, today and always.
+    Happy Birthday my love! ❤️ Forever to go!
+  </p>
+
+  <h3 style="color:#ff2e63;margin-top:22px">Memories 📸</h3>
+  <p style="font-size:13px;color:#999">Tap any photo to make it big</p>
+  <div class="gallery">
+    <img src="pic1.jpeg" alt="Pic 1" onclick="makeBig(this)">
+    <img src="pic2.jpeg" alt="Pic 2" onclick="makeBig(this)">
+    <img src="pic3.jpeg" alt="Pic 3" onclick="makeBig(this)">
+    <img src="pic4.jpeg" alt="Pic 4" onclick="makeBig(this)">
+    <img src="pic1.jpeg" alt="Pic 5" onclick="makeBig(this)" class="full">
+  </div>
+
+  <h3 style="color:#ff2e63;margin-top:22px">Our Video 🎥</h3>
+  <div class="video-box">
+    <video controls playsinline poster="pic6.jpeg">
+      <source src="video.mp4" type="video/mp4">
+      Your browser does not support video.
+    </video>
+    <p>some of your best moments smiling ❤️<br>Happy Birthday to you bestie!</p>
+  </div>
+
+  <div class="surprise-box">
+    <h3 style="color:#ff2e63">YOU ARE LOVED! 💕</h3>
+    <p>Happy Birthday My Person! 🎂🎉<br>
+    This year is gonna be YOUR BEST ONE YET! ✨</p>
+    <div style="font-size:38px">🎁 🎈 🍰 💐 🧁</div>
+    <p><b>I love you so much! ❤️</b></p>
+  </div>
+
+  <button class="btn btn2" onclick="goBack()">⬅ Back To Start</button>
+  <div class="note">Made with love by your Bestie ❤️</div>
+</div>
+
+<script>
+  function goToPhase2(){
+    let card = document.getElementById('phase1');
+    card.innerHTML = '<div class="big-emoji">🎁</div><h2>Opening Your Surprise...</h2><div class="count" id="count">3</div><p>Wait for it... ✨</p>';
+    let n = 3;
+    let timer = setInterval(()=>{
+      n--;
+      if(n>0){ document.getElementById('count').innerText = n; }
+      else{
+        clearInterval(timer);
+        document.getElementById('phase1').style.display='none';
+        document.getElementById('phase2').style.display='block';
+        startConfetti();
+        window.scrollTo(0,0);
+      }
+    },800);
+  }
+  function goBack(){ location.reload(); }
+  function setFilter(filter, btn){
+    document.getElementById('mainPic').style.filter = filter;
+    document.querySelectorAll('.filters button').forEach(b=>b.classList.remove('active'));
+    btn.classList.add('active');
+    document.querySelectorAll('.gallery img').forEach(img=>img.style.filter = filter);
+  }
+  function makeBig(img){
+    document.querySelectorAll('.gallery img').forEach(i=>i.classList.remove('full'));
+    img.classList.add('full');
+    img.scrollIntoView({behavior:'smooth',block:'center'});
+  }
+  function startConfetti(){
+    const emojis=['🎉','💖','🎈','✨','🎂','💐'];
+    for(let i=0;i<80;i++){
+      let s=document.createElement('div');s.className='confetti';
+      s.innerText=emojis[Math.floor(Math.random()*emojis.length)];
+      s.style.left=Math.random()*100+'vw';
+      s.style.animationDuration=(Math.random()*2+2)+'s';
+      document.body.appendChild(s);
+    }
+  }
+</script>
+</body>
+</html>
