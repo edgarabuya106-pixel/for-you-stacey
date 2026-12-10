@@ -60,6 +60,10 @@
 </style>
 </head>
 <body>
+<!-- SONG - OUTSIDE PHASES SO IT PLAYS IN PHASE 1 + PHASE 2 -->
+<audio id="bgMusic" loop>
+  <source src="music.mp3" type="audio/mpeg">
+</audio>
 
 <!-- ============ PHASE 1 : INTRODUCTION ============ -->
 <div class="card" id="phase1">
@@ -76,6 +80,8 @@
   </p>
   <div style="font-size:35px">👉 🎁 👈</div>
   <p style="font-size:14px;color:#999">Tap below when you are ready...</p>
+  <button class="btn btn2" onclick="toggleMusic()" id="musicBtn" style="margin-bottom:10px">🎵 Play Our Song - Passenger Princess 💖</button>
+  <br>
   <button class="btn" onclick="goToPhase2()">I'm Ready! Open It 💖</button>
   <div class="note">From your favourite person 😘</div>
 </div>
@@ -86,7 +92,6 @@
   <h2>Happy Birthday To My</h2>
   <h1>BESTIE! 🥳</h1>
 
-  <!-- MAIN PHOTO = PIC 1 -->
   <img id="mainPic" class="main-photo" src="pic2.jpeg" alt="Bestie">
   <p class="caption">My Favourite Person ✨</p>
   <p class="caption">My princess 🩷</p>
@@ -122,9 +127,9 @@
     <img src="pic1.jpeg" alt="Pic 5" onclick="makeBig(this)" class="full">
   </div>
 
-  <h3 style="color:#ff2e63;margin-top:22px">Our Video 🎥</h3>
+  <h3 style="color:#ff2e63;margin-top:22px">Your Birthday Video 🎥</h3>
   <div class="video-box">
-    <video controls playsinline poster="pic6.jpeg">
+    <video id="birthdayVideo" controls playsinline poster="pic6.jpeg">
       <source src="video.mp4" type="video/mp4">
       Your browser does not support video.
     </video>
@@ -144,6 +149,37 @@
 </div>
 
 <script>
+  let musicWasPlaying = false;
+  function toggleMusic(){
+    let music = document.getElementById('bgMusic');
+    let btn = document.getElementById('musicBtn');
+    if(music.paused){
+      music.play();
+      musicWasPlaying = true;
+      btn.innerText = '⏸️ Pause Our Song 🩷';
+    } else {
+      music.pause();
+      musicWasPlaying = false;
+      btn.innerText = '🎵 Play Our Song - Passenger Princess 💖';
+    }
+  }
+  // Pause song ONLY when video plays, resume when video pauses/ends!
+  document.addEventListener('DOMContentLoaded', function(){
+    let vid = document.getElementById('birthdayVideo');
+    let music = document.getElementById('bgMusic');
+    if(vid){
+      vid.addEventListener('play', function(){
+        if(!music.paused){ musicWasPlaying = true; music.pause(); }
+        else { musicWasPlaying = false; }
+      });
+      vid.addEventListener('pause', function(){
+        if(musicWasPlaying){ music.play(); }
+      });
+      vid.addEventListener('ended', function(){
+        if(musicWasPlaying){ music.play(); }
+      });
+    }
+  });
   function goToPhase2(){
     let card = document.getElementById('phase1');
     card.innerHTML = '<div class="big-emoji">🎁</div><h2>Opening Your Surprise...</h2><div class="count" id="count">3</div><p>Wait for it... ✨</p>';
